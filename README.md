@@ -1,5 +1,7 @@
 # Bragg Window
 
+[Try Bragg Window · 在线体验](https://loaff123.github.io/bragg-window/)
+
 Six tungsten powder lines fit two cubic cells. The next allowed line falls near 153.53° in one and 131.17° in the other. Try **Tungsten · six lines**, switch assignments with the arrows, then load **seven lines** to see what survives.
 
 Bragg Window enumerates ordered peak assignments under a bounded instrument zero shift. It shows how changing the lattice parameter changes the allowed shift, which peaks were skipped, and where to look next. It uses a continuous interval calculation. A 0.05° shift grid missed 99 of 320 planted off-grid assignments in the [controlled comparison](REPORT.md).
