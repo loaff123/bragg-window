@@ -1,0 +1,370 @@
+{
+  "seed": 570163,
+  "totals": {
+    "anchored": {
+      "zero": {
+        "total": 320,
+        "retained": 57,
+        "uniqueCorrect": 50,
+        "ambiguous": 7,
+        "wrongOnly": 0,
+        "empty": 263
+      },
+      "onGrid": {
+        "total": 320,
+        "retained": 9,
+        "uniqueCorrect": 8,
+        "ambiguous": 1,
+        "wrongOnly": 0,
+        "empty": 311
+      },
+      "offGrid": {
+        "total": 320,
+        "retained": 8,
+        "uniqueCorrect": 8,
+        "ambiguous": 0,
+        "wrongOnly": 0,
+        "empty": 312
+      }
+    },
+    "fixed": {
+      "zero": {
+        "total": 320,
+        "retained": 320,
+        "uniqueCorrect": 291,
+        "ambiguous": 29,
+        "wrongOnly": 0,
+        "empty": 0
+      },
+      "onGrid": {
+        "total": 320,
+        "retained": 33,
+        "uniqueCorrect": 31,
+        "ambiguous": 2,
+        "wrongOnly": 0,
+        "empty": 287
+      },
+      "offGrid": {
+        "total": 320,
+        "retained": 47,
+        "uniqueCorrect": 43,
+        "ambiguous": 4,
+        "wrongOnly": 0,
+        "empty": 273
+      }
+    },
+    "grid": {
+      "zero": {
+        "total": 320,
+        "retained": 320,
+        "uniqueCorrect": 291,
+        "ambiguous": 29,
+        "wrongOnly": 0,
+        "empty": 0
+      },
+      "onGrid": {
+        "total": 320,
+        "retained": 320,
+        "uniqueCorrect": 293,
+        "ambiguous": 27,
+        "wrongOnly": 0,
+        "empty": 0
+      },
+      "offGrid": {
+        "total": 320,
+        "retained": 221,
+        "uniqueCorrect": 202,
+        "ambiguous": 19,
+        "wrongOnly": 0,
+        "empty": 99
+      }
+    },
+    "continuous": {
+      "zero": {
+        "total": 320,
+        "retained": 320,
+        "uniqueCorrect": 291,
+        "ambiguous": 29,
+        "wrongOnly": 0,
+        "empty": 0
+      },
+      "onGrid": {
+        "total": 320,
+        "retained": 320,
+        "uniqueCorrect": 293,
+        "ambiguous": 27,
+        "wrongOnly": 0,
+        "empty": 0
+      },
+      "offGrid": {
+        "total": 320,
+        "retained": 320,
+        "uniqueCorrect": 292,
+        "ambiguous": 28,
+        "wrongOnly": 0,
+        "empty": 0
+      }
+    }
+  },
+  "samples": {
+    "anchored-empty": {
+      "i": 0,
+      "input": {
+        "peaks": [
+          14.280623659267121,
+          20.24813909476866,
+          24.858140362923123,
+          28.780195754914637,
+          32.271009103097846,
+          35.44595853868651
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.006,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 0
+      },
+      "planted": {
+        "family": "P",
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "a": 6.198014015518129,
+        "z": 0
+      },
+      "group": "zero",
+      "answers": []
+    },
+    "anchored-ambiguous": {
+      "i": 96,
+      "input": {
+        "peaks": [
+          16.768475864068723,
+          23.79809355191458,
+          29.280513338733225,
+          33.89336554446803,
+          38.07898019396084
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.03,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 0
+      },
+      "planted": {
+        "family": "P",
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "a": 5.283429226186127,
+        "z": 0
+      },
+      "group": "zero",
+      "answers": [
+        "P:1,2,3,4,5",
+        "I:2,4,6,8,10"
+      ]
+    },
+    "fixed-ambiguous": {
+      "i": 0,
+      "input": {
+        "peaks": [
+          14.280623659267121,
+          20.24813909476866,
+          24.858140362923123,
+          28.780195754914637,
+          32.271009103097846,
+          35.44595853868651
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.006,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 0
+      },
+      "planted": {
+        "family": "P",
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "a": 6.198014015518129,
+        "z": 0
+      },
+      "group": "zero",
+      "answers": [
+        "P:1,2,3,4,5,6",
+        "I:2,4,6,8,10,12"
+      ]
+    },
+    "fixed-empty": {
+      "i": 4,
+      "input": {
+        "peaks": [
+          20.70982085661494,
+          29.492235537443033,
+          36.364035907949166,
+          42.26962990923914,
+          47.57428056784514,
+          52.45304499379944,
+          58.77875400823541,
+          61.413078802286044,
+          79.74541410803795
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.015,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 2
+      },
+      "planted": {
+        "family": "P",
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0,
+          8,
+          0
+        ],
+        "a": 4.2577202032320205,
+        "z": -0.15000000000000002
+      },
+      "group": "onGrid",
+      "answers": []
+    },
+    "grid-ambiguous": {
+      "i": 0,
+      "input": {
+        "peaks": [
+          14.280623659267121,
+          20.24813909476866,
+          24.858140362923123,
+          28.780195754914637,
+          32.271009103097846,
+          35.44595853868651
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.006,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 0
+      },
+      "planted": {
+        "family": "P",
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "a": 6.198014015518129,
+        "z": 0
+      },
+      "group": "zero",
+      "answers": [
+        "P:1,2,3,4,5,6",
+        "I:2,4,6,8,10,12"
+      ]
+    },
+    "grid-empty": {
+      "i": 10,
+      "input": {
+        "peaks": [
+          22.735169360234245,
+          26.340461939702287,
+          28.98576535983011,
+          37.68855640809759,
+          44.552883932144134,
+          46.66790582153147,
+          54.46575880597052,
+          59.85393310190231,
+          61.585252312415165,
+          68.25158332155542,
+          73.04435472898456,
+          130.78536504763179
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.006,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 2
+      },
+      "planted": {
+        "family": "F",
+        "indices": [
+          3,
+          4,
+          0,
+          8,
+          11,
+          12,
+          16,
+          19,
+          20,
+          24,
+          27,
+          0
+        ],
+        "a": 6.708892628660595,
+        "z": -0.2096600296208635
+      },
+      "group": "offGrid",
+      "answers": []
+    },
+    "continuous-ambiguous": {
+      "i": 0,
+      "input": {
+        "peaks": [
+          14.280623659267121,
+          20.24813909476866,
+          24.858140362923123,
+          28.780195754914637,
+          32.271009103097846,
+          35.44595853868651
+        ],
+        "wavelength": 1.540598,
+        "tolerance": 0.006,
+        "zero": 0.25,
+        "missing": 0,
+        "extra": 0
+      },
+      "planted": {
+        "family": "P",
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "a": 6.198014015518129,
+        "z": 0
+      },
+      "group": "zero",
+      "answers": [
+        "P:1,2,3,4,5,6",
+        "I:2,4,6,8,10,12"
+      ]
+    }
+  }
+}

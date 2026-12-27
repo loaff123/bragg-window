@@ -1,0 +1,6 @@
+# Acceptance gates
+
+1. Bound the full set of lattice parameters and common zero shifts for every viable ordered peak assignment under four ideal cubic rules. Include leading and internal missing shells, unmatched observations and coincident families. Report an actual joint witness for each assignment. Reject invalid inputs, and fail explicitly on work limits.
+2. Recover the published lattice values and indices in three NBS calculated standards. Compare with first-line anchoring on the same corrupted inputs, plus an ablation which fixes the zero shift. Include a deliberately ambiguous case and a no-fit case. Synthetic alterations must stay labelled.
+3. For at least 100 small seeded examples, compare the complete set and both projections with independent exhaustive enumeration and numerical root finding. Target endpoint agreement within 1e-7 Å and 1e-6 degrees. Reject at least ten corrupted inputs or results. On one CPU thread run at least 500 seeded searches within 10 s and 384 MiB peak RSS. Keep counterexamples and seeds.
+4. Verify CLI and bilingual planner at a real project subpath, custom inputs, keyboard, touch, downloads, reload, accessibility rules and console. Review licence, privacy, history and clean recovery. Check live files separately from acceptance.

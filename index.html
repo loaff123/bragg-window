@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bragg Window</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#3339ba" />
+          <path
+            stroke="white"
+            stroke-width="2.4"
+            d="M5 18h26M9 14V8m6 6V4m6 10v-4m6 4V7M9 22v6m6-6v10m6-10v4m6-4v7"
+          />
+        </svg>
+        <h1>Bragg Window</h1>
+        <span data-zh="立方晶系 · 粉末衍射">Cubic powder diffraction</span>
+        <button id="lang">简体中文</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="scenario">
+        <label for="example" data-zh="示例">Example</label>
+        <select id="example"></select>
+        <div id="intro"></div>
+      </div>
+      <div class="layout">
+        <form id="form" novalidate>
+          <div class="line">
+            <h2 data-zh="输入峰位">Peak list</h2>
+            <button type="button" id="reset" data-zh="重置">Reset</button>
+          </div>
+          <label for="peaks" data-zh="观测角 2θ (°)">Observed 2θ (°)</label>
+          <textarea
+            id="peaks"
+            rows="4"
+            maxlength="2048"
+            spellcheck="false"
+            aria-describedby="hint"
+          ></textarea>
+          <small id="hint" data-zh="4–24 个递增峰位，范围 3–170°，用逗号或空格分隔。"
+            >4–24 increasing angles from 3–170°. Separate with commas or spaces.</small
+          >
+          <label for="wavelength" data-zh="波长 λ (Å)">Wavelength λ (Å)</label
+          ><input type="number" id="wavelength" min=".4" max="2.5" step="any" />
+          <div class="pair">
+            <label
+              ><span data-zh="单峰容差 ±°">Tolerance ±°</span
+              ><input id="tolerance" type="number" min=".001" max=".25" step="any"
+            /></label>
+            <label
+              ><span data-zh="零点范围 ±°">Zero shift ±°</span
+              ><input id="zero" type="number" min="0" max="1" step="any"
+            /></label>
+            <label
+              ><span data-zh="最多漏峰">Max missing</span
+              ><input id="missing" type="number" min="0" max="4" step="1"
+            /></label>
+            <label
+              ><span data-zh="最多杂峰">Max extra</span
+              ><input id="extra" type="number" min="0" max="2" step="1"
+            /></label>
+          </div>
+          <button id="solve" data-zh="求解全部解释">Find assignments</button>
+          <div id="error" role="alert" hidden></div>
+          <details>
+            <summary data-zh="模型与范围">Model &amp; limits</summary>
+            <p
+              data-zh="比较简单立方 P、体心 I、面心 F 和理想金刚石 D。假定从低角第一条允许线开始，允许前部或中间漏峰，至少匹配四条。晶格常数 2–12 Å。"
+            >
+              Compare primitive P, body-centred I, face-centred F and ideal diamond D. Start at the first
+              allowed line. Count leading and internal gaps. Require four matches and a lattice parameter
+              of 2–12 Å.
+            </p>
+            <p
+              data-zh="每个峰可有独立误差，所有峰共用一个零点偏移。忽略强度和物相混合，结果仅用于教学。"
+            >
+              Each peak gets its own tolerance. All share one angular offset. Intensities and mixtures
+              are outside this teaching model.
+            </p>
+          </details>
+        </form>
+        <section>
+          <div class="line bar">
+            <div id="status" role="status">Loading…</div>
+            <button id="json" disabled data-zh="全部 JSON ↓">All JSON ↓</button>
+          </div>
+          <div id="none" hidden></div>
+          <div id="result" hidden>
+            <div class="dark">
+              <div class="line">
+                <h2 data-zh="峰位对照">Peak alignment</h2>
+                <span>2θ / °</span>
+              </div>
+              <div id="legend"></div>
+              <div id="plot" aria-hidden="true"></div>
+              <small data-zh="上方为输入，下方为预测。线高不代表强度。"
+                >Input above, prediction below. Stick height carries no intensity information.</small
+              >
+            </div>
+            <div class="window">
+              <div class="line">
+                <h2><strong id="family"></strong> <span id="name"></span></h2>
+                <div class="pager">
+                  <button id="prev" aria-label="Previous">←</button><span id="page"></span
+                  ><button id="next" aria-label="Next">→</button>
+                </div>
+              </div>
+              <select id="jump" hidden></select>
+              <div class="joint">
+                <div>
+                  <label for="position" data-zh="晶格常数 a (Å)">Lattice parameter a (Å)</label>
+                  <b id="a"></b>
+                  <input type="range" min="0" max="1000" value="500" id="position" />
+                  <div id="span" class="line"></div>
+                </div>
+                <div>
+                  <div data-zh="当前共用零点 z (°)">Shared zero z (°)</div>
+                  <b id="z"></b>
+                  <div id="band" aria-hidden="true"></div>
+                  <small id="slice"></small>
+                </div>
+              </div>
+              <p id="note"></p>
+              <div id="predict" hidden></div>
+            </div>
+            <div class="line bar">
+              <h2 data-zh="逐峰核对">Line assignments</h2>
+              <button id="csv" data-zh="当前 CSV ↓">Current CSV ↓</button>
+            </div>
+            <div class="scroll" role="region" aria-label="Assignments" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-zh="状态">Status</th>
+                    <th data-zh="输入 °">Input °</th>
+                    <th>N</th>
+                    <th>hkl</th>
+                    <th data-zh="预测 °">Predicted °</th>
+                    <th data-zh="残差 °">Residual °</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <p data-zh="N = h² + k² + l²。残差为输入减去含零点偏移的预测值。">
+              N = h² + k² + l². Residuals subtract the shifted prediction from the input.
+            </p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span data-zh="计算在浏览器内完成。参考峰位来源为 NBS 计算表。"
+          >Computed in this browser. Reference angles from NBS calculated tables.</span
+        >
+        <a href="./NOTICE.md" data-zh="资料来源">Data notes</a> · <a href="./LICENSE">MIT</a>
+      </footer>
+    </main>
+  </body>
+</html>
